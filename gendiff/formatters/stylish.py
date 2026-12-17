@@ -16,7 +16,7 @@ def flatten(tree):
 def format_value(value: str | int | float | bool | None) -> str:
     if isinstance(value, bool):
         return str(value).lower()
-    elif value == None:
+    elif value is None:
         return "null"
     else:
         return str(value)
@@ -41,7 +41,8 @@ def walk_to_dict(node: dict, depth: int) -> list[str]:
     return flatten_result
 
 
-# собирает подстроки со знаками:, блин не пойму что она в общем делае :)сокращает код ?:)
+# собирает подстроки со знаками: блин не пойму что она в общем делает :)
+# сокращает код ?:)
 def get_sign_lines(key: str, type_node: str, value, depth: int) -> list[str]:
     indentation = f"{('    ' * depth)[:-2]}"
     part_with_keys = f"{key}:"
@@ -63,8 +64,9 @@ def get_sign_lines(key: str, type_node: str, value, depth: int) -> list[str]:
         return [f"{indentation}{sign}{part_with_keys} {{", *tail]
 
 
-# вторая, на входе только словарь(в нем нет ключей nested), возвращает список со знаками
-def get_list_with_sign(node: dict, depth: int) -> str | list[str]:
+# вторая, на входе только словарь(в нем нет ключей nested), возвращает список
+# со знаками
+def get_list_with_sign(node: dict, depth: int) -> str | list[str]:  # ruff: ignore[complex-structure]
     result_list = []
     if node["type"] == "changed":
         if not isinstance(node["old_value"], dict):
@@ -123,7 +125,7 @@ def get_list_with_sign(node: dict, depth: int) -> str | list[str]:
     return result_list
 
 
-# Третья функция; принимает список словарей, вовзращает список строк.
+# Третья функция; принимает список словарей, возвращает список строк.
 def walk_to_list(tree: list, depth: int) -> list[str]:
     list_of_string = []
     indentation = f"{('    ' * depth)[:-2]}"
@@ -159,7 +161,7 @@ data4 = {
 
 
 # Четвертая склевает итоговую форматированную строку:
-def get_stylish_str(tree_diff) -> str:
+def get_stylish_str(tree_diff: list[dict]) -> str:
     list_of_string = walk_to_list(tree_diff, 1)
     result_str = "{\n" + "\n".join(list_of_string) + "\n}"
     return result_str

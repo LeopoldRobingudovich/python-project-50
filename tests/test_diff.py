@@ -10,8 +10,8 @@ YML1 = "tests/test_data/file1.yml"
 YML2 = "tests/test_data/file2.yml"
 JSON3 = "tests/test_data/file3.json"
 JSON4 = "tests/test_data/file4.json"
-YML3 = "tests/test_data/file1.yml"
-YML4 = "tests/test_data/file2.yml"
+YML3 = "tests/test_data/file3.yml"
+YML4 = "tests/test_data/file4.yml"
 
 
 def get_test_data_path(filename):
