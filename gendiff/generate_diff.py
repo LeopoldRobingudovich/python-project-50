@@ -1,4 +1,7 @@
 from gendiff.formatters.stylish import get_stylish_str
+from gendiff.formatters.plain import get_plain_str
+
+# from gendiff.formatters.plain import get_json_str
 from gendiff.parsers import parse_file
 
 
@@ -56,5 +59,13 @@ def generate_diff(
 ) -> str:
     data1: dict = parse_file(file_path1)
     data2: dict = parse_file(file_path2)
-    # return recursive_tree_diff(data1, data2)
-    return get_stylish_str(recursive_tree_diff(data1, data2))
+    match format_name:
+        case "plain":
+            return get_plain_str(recursive_tree_diff(data1, data2))
+        # case "json":
+        #     return get_json_str(recursive_tree_diff(data1, data2))
+
+        case "stylish":
+            return get_stylish_str(recursive_tree_diff(data1, data2))
+        case _:
+            raise ValueError(f"Unknown format: {format_name}")
