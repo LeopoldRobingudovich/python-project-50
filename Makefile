@@ -29,7 +29,7 @@ fix:
 	uv run ruff check --fix gendiff tests
 
 
-# Только проверяет код и стиль, ничего не меняет. Выводи красивое оформление на гитхаб.
+# Только проверяет код и стиль, ничего не меняет. Выводит красивое оформление на гитхаб.
 lint:
 	uv run ruff check --output-format=github gendiff tests
 	uv run ruff format --check gendiff tests

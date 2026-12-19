@@ -5,7 +5,7 @@ def format_value(value: str | int | float | bool | dict | None) -> str:
     elif value is None:
         return "null"
     elif isinstance(value, dict):
-        return f"[complex value]"
+        return "[complex value]"
     elif isinstance(value, str):
         return f"'{value}'"
     else:

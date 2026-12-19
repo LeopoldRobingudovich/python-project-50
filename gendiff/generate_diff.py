@@ -1,5 +1,5 @@
-from gendiff.formatters.stylish import get_stylish_str
 from gendiff.formatters.plain import get_plain_str
+from gendiff.formatters.stylish import get_stylish_str
 
 # from gendiff.formatters.plain import get_json_str
 from gendiff.parsers import parse_file
