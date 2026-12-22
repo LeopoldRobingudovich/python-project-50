@@ -32,7 +32,7 @@ gendiff fixtures/file1.json fixtures/file2.json
 ```
 
 ## Видеоиструкция
-[![asciicast](https://asciinema.org/a/vHD8TEfPswGzCXrE.svg)](https://asciinema.org/a/vHD8TEfPswGzCXrE)
+[![asciicast](https://asciinema.org/a/AZ1qBVuHHp6fDuSI.svg)](https://asciinema.org/a/AZ1qBVuHHp6fDuSI)
 ---
 
 <details>

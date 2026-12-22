@@ -1,7 +1,6 @@
+from gendiff.formatters.json import get_json_str
 from gendiff.formatters.plain import get_plain_str
 from gendiff.formatters.stylish import get_stylish_str
-
-# from gendiff.formatters.plain import get_json_str
 from gendiff.parsers import parse_file
 
 
@@ -51,8 +50,7 @@ def recursive_tree_diff(data1: dict, data2: dict) -> list[dict]:
     return [get_dict(data1, data2, key) for key in combined_keys]
 
 
-# возвращает финальную отформатированную строку по заданию(не понятно
-# почему форматтер сразу не вызывается в скрипте, что такого-то ?)
+# возвращает финальную отформатированную строку
 # саму строку тащит из formatters/stylish.py
 def generate_diff(
     file_path1: str, file_path2: str, format_name: str = 'stylish'
@@ -62,9 +60,8 @@ def generate_diff(
     match format_name:
         case "plain":
             return get_plain_str(recursive_tree_diff(data1, data2))
-        # case "json":
-        #     return get_json_str(recursive_tree_diff(data1, data2))
-
+        case "json":
+            return get_json_str(recursive_tree_diff(data1, data2))
         case "stylish":
             return get_stylish_str(recursive_tree_diff(data1, data2))
         case _:

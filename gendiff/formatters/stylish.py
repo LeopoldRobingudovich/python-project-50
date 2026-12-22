@@ -94,8 +94,6 @@ def get_list_with_sign(node: dict, depth: int) -> str | list[str]:  # ruff: igno
                 )
             )
     elif not isinstance(node["value"], dict):
-        #  {"key": "follow", "type": "added", "value": False},
-        #  + follow: false # Добавлена
         if node["type"] == "added":
             result_list.append(
                 get_sign_lines(node["key"], "added", node["value"], depth)
@@ -142,22 +140,6 @@ def walk_to_list(tree: list, depth: int) -> list[str]:
             list_of_string.extend(get_list_with_sign(elem, depth))
 
     return list_of_string
-
-
-data1 = {"key": "follow", "type": "added", "value": False}
-data2 = {"key": "setting5", "type": "added", "value": {"key5": "value5"}}
-data3 = {
-    "key": "nest",
-    "type": "changed",
-    "old_value": {"key": "value"},
-    "new_value": "str",
-}
-data4 = {
-    "key": "setting3",
-    "type": "changed",
-    "old_value": True,
-    "new_value": None,
-}
 
 
 # Четвертая склевает итоговую форматированную строку:
