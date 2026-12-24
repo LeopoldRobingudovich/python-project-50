@@ -16,7 +16,6 @@
 
 ## Установка
 
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
 
 ```bash
 git clone https://github.com/LeopoldRobingudovich/python-project-50.git
@@ -25,14 +24,14 @@ cd python-project-50
 
 ## Использование
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+
 ```bash
-uv tool install
-gendiff fixtures/file1.json fixtures/file2.json
+uv tool install .
+gendiff tests/test_data/file3.json tests/test_data/file4.json
 ```
 
-## Видеоиструкция
-[![asciicast](https://asciinema.org/a/AZ1qBVuHHp6fDuSI.svg)](https://asciinema.org/a/AZ1qBVuHHp6fDuSI)
+## Видеоиструкция по запуску
+[![asciicast](https://asciinema.org/a/4BTzCGK5u6khYYIs.svg)](https://asciinema.org/a/4BTzCGK5u6khYYIs)
 ---
 
 <details>

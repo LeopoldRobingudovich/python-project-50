@@ -58,6 +58,3 @@ def get_plain_str(tree_diff) -> str:
     list_of_string = walk_to_list(tree_diff, "")
     result_str = "\n".join(list_of_string)
     return result_str
-
-
-# print(get_plain_str())

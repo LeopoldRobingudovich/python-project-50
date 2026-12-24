@@ -5,10 +5,6 @@ import pytest
 
 from gendiff import generate_diff
 
-JSON1 = "tests/test_data/file1.json"
-JSON2 = "tests/test_data/file2.json"
-YML1 = "tests/test_data/file1.yml"
-YML2 = "tests/test_data/file2.yml"
 JSON3 = "tests/test_data/file3.json"
 JSON4 = "tests/test_data/file4.json"
 YML3 = "tests/test_data/file3.yml"
